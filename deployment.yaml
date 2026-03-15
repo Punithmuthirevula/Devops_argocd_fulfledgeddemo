@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind : Deployment
+metadata:
+  name: my-java-webapp
+  labels:
+    app: my-java-webapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-java-webapp
+  template:
+    metadata:
+      labels:
+        app: my-java-webapp
+    spec:
+      containers:
+      - name: my-java-webapp
+        image: puneethuserdoc/my-java-webapp:v3
+        ports:
+        - containerPort: 8080

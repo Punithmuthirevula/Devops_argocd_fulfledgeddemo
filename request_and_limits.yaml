@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resource-limited-pod
+  labels:
+    app: resource-demo
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      app: resource-demo
+  template:
+    metadata:
+      labels:
+        app: resource-demo
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node_type
+                    operator: In
+                    values:
+                      - GPU0
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 1
+              preference:
+                matchExpressions:
+                  - key: node_type
+                    operator: In
+                    values:
+                      - GPU2
+      containers:
+        - name: nginx
+          image: puneethuserdoc/my-java-webapp:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+---
+# ...existing Service code...
+apiVersion: v1
+kind: Service
+metadata:
+  name: resource-demo-loadbalancer
+  labels:
+    app: resource-demo
+spec:
+  type: LoadBalancer
+  selector:
+    app: resource-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP

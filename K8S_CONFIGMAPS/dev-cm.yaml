@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flask-app-dev-config
+data:
+  DB_NAME: dev_db
+  ENV_NAME: development
+  PORT: "8080"

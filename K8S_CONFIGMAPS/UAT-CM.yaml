@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flask-app-uat-config
+data:
+  DB_NAME: uat_db
+  ENV_NAME: uat
+  PORT: "8080"
