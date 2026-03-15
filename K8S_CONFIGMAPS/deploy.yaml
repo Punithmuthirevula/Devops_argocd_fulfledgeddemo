@@ -16,24 +16,24 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: puneethuserdoc/flask-configmap-demo:latest
+          image: puneethuserdoc/my-java-webapp:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
-          envFrom:
-            - secretRef:
-                name: flask-app-secret
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: flask-app-service
-spec:
-  type: NodePort
-  selector:
-    app: flask-app
-  ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 8080
-      nodePort: 30080
+          # envFrom:
+          #   - secretRef:
+          #       name: flask-app-secret
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: flask-app-service
+# spec:
+#   type: NodePort
+#   selector:
+#     app: flask-app
+#   ports:
+#     - protocol: TCP
+#       port: 80
+#       targetPort: 8080
+#       nodePort: 30080
