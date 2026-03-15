@@ -2,6 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: flask-app-dev-config
+  namespace: production-ns
 data:
   DB_NAME: dev_db
   ENV_NAME: development
